@@ -1,0 +1,113 @@
+---
+import { marked } from "marked";
+import IssueLayout from "../../../layouts/IssueLayout.astro";
+import {
+  getIssueContact,
+  getIssueDetails,
+  getIssueIdsWithContact,
+} from "../../../lib/issue";
+
+export async function getStaticPaths() {
+  const sourceIds = await getIssueIdsWithContact();
+  const paths = await Promise.all(
+    sourceIds.map(async (sourceId) => {
+      const issue = await getIssueDetails(sourceId);
+      return {
+        params: { issueId: issue.routeId },
+        props: { issue, issueId: issue.routeId, sourceId },
+      };
+    })
+  );
+
+  return paths;
+}
+
+const { issue, issueId, sourceId } = Astro.props;
+const contactMarkdown = await getIssueContact(sourceId);
+const contactHtml = await marked.parse(contactMarkdown);
+---
+
+<IssueLayout
+  issueId={issueId}
+  issueTitle={issue.title}
+  issueSubtitle={issue.subtitle}
+  hasContact={issue.hasContact}
+  title="聯絡我們"
+  description="新生命季刊出版單位的聯絡資訊與聖耀漢維亞內堂位置。"
+>
+  <main id="top" class="contact-page">
+    <a class="back-link" href={`/newlife/${issueId}/`}>← 返回本期</a>
+    <header class="contact-heading">
+      <p class="eyebrow">CONTACT & LOCATION</p>
+      <h1>聯絡我們</h1>
+    </header>
+
+    <section class="contact-details" aria-label="聯絡資訊" set:html={contactHtml} />
+
+  </main>
+</IssueLayout>
+
+<style>
+  .contact-page {
+    width: min(100% - 48px, 820px);
+    min-height: calc(100vh - 186px);
+    margin: 0 auto;
+    padding: 38px 0 90px;
+  }
+
+  .back-link {
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .contact-heading {
+    margin: 60px auto 38px;
+    text-align: center;
+  }
+
+  .eyebrow {
+    color: var(--rust);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+  }
+
+  h1,
+  h2 {
+    color: var(--forest-dark);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+  }
+
+  .contact-details {
+    color: #3e4a43;
+    font-size: 16px;
+    line-height: 1.9;
+  }
+
+  .contact-details :global(h2) {
+    margin-top: 48px;
+    color: var(--forest-dark);
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+  }
+
+  .contact-details :global(iframe) {
+    display: block;
+    width: 100%;
+    max-width: 600px;
+    height: 450px;
+    border: 0;
+    margin-top: 12px;
+  }
+
+  @media (max-width: 600px) {
+    .contact-page {
+      width: min(100% - 36px, 820px);
+    }
+
+    .contact-details :global(iframe) {
+      height: 360px;
+    }
+  }
+</style>

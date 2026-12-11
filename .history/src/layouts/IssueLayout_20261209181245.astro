@@ -1,0 +1,242 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "新生命・第三三二期",
+  description = "新生命季刊第三三二期，二零二五春季刊。",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f5f2e9" />
+    <title>{title}｜新生命季刊</title>
+  </head>
+  <body>
+    <div class="page-frame">
+      <header class="site-header">
+        <a class="brand" href="/newlife/336/" aria-label="新生命季刊第三三二期首頁">
+          <span class="brand-mark" aria-hidden="true">新</span>
+          <span class="brand-copy">
+            <strong>新生命</strong>
+            <small>ST. JOHN VIANNEY · ISSUE 332</small>
+          </span>
+        </a>
+        <nav aria-label="主選單">
+          <a href="/newlife/336/#contents">本期目錄</a>
+          <a href="/newlife/336/#scripture">聖言分享</a>
+          <a href="/newlife/336/contact/">聯絡我們</a>
+        </nav>
+      </header>
+      <slot />
+      <footer class="site-footer">
+        <a href="/newlife/336/" class="footer-brand">新生命季刊</a>
+        <span>第三三二期 · 二零二五春季刊</span>
+        <a href="#top" class="back-to-top">返回頁首 ↑</a>
+      </footer>
+    </div>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    color-scheme: light;
+    --paper: #f5f2e9;
+    --paper-deep: #ebe6d9;
+    --ink: #20352f;
+    --muted: #717a70;
+    --forest: #244b3e;
+    --forest-dark: #19382f;
+    --rust: #b56b4a;
+    --line: #ded8c9;
+    font-family:
+      "Noto Serif TC", "Songti SC", "STSong", "PMingLiU", serif;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: var(--paper);
+    color: var(--ink);
+    scroll-behavior: smooth;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--rust);
+    outline-offset: 4px;
+  }
+
+  .page-frame {
+    min-height: 100vh;
+    overflow: hidden;
+  }
+
+  .site-header {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    width: min(100% - 64px, 1280px);
+    min-height: 94px;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 auto;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 13px;
+  }
+
+  .brand-mark {
+    display: grid;
+    width: 43px;
+    height: 43px;
+    place-items: center;
+    border: 1px solid var(--forest);
+    border-radius: 50%;
+    color: var(--forest);
+    font-size: 22px;
+  }
+
+  .brand-copy {
+    display: grid;
+    gap: 3px;
+  }
+
+  .brand-copy strong {
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+  }
+
+  .brand-copy small {
+    color: var(--muted);
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.11em;
+  }
+
+  .site-header nav {
+    display: flex;
+    gap: 34px;
+    color: #53645b;
+    font-size: 14px;
+  }
+
+  .site-header nav a,
+  .back-to-top {
+    transition: color 160ms ease;
+  }
+
+  .site-header nav a:hover,
+  .back-to-top:hover {
+    color: var(--rust);
+  }
+
+  .site-footer {
+    display: flex;
+    width: min(100% - 64px, 1280px);
+    min-height: 92px;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 auto;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .footer-brand {
+    color: var(--forest);
+    font-size: 15px;
+    letter-spacing: 0.1em;
+  }
+
+  .back-to-top {
+    color: var(--forest);
+  }
+
+  @media (max-width: 640px) {
+    .site-header,
+    .site-footer {
+      width: min(100% - 36px, 1280px);
+    }
+
+    .site-header {
+      min-height: 76px;
+    }
+
+    .site-header nav {
+      gap: 14px;
+      font-size: 12px;
+    }
+
+    .brand-copy small {
+      font-size: 8px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      font-size: 19px;
+    }
+
+    .site-footer {
+      min-height: 82px;
+      gap: 12px;
+      font-size: 10px;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .site-header nav {
+      gap: 10px;
+      font-size: 11px;
+    }
+
+    .brand {
+      gap: 8px;
+    }
+
+    .brand-copy strong {
+      font-size: 16px;
+    }
+
+    .brand-copy small {
+      max-width: 110px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>

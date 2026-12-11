@@ -1,43 +1,60 @@
 ---
 interface Props {
+  issueId: string;
+  issueTitle: string;
+  issueSubtitle: string;
+  hasContact: boolean;
   title?: string;
   description?: string;
 }
 
 const {
-  title = "新生命・第三三二期",
-  description = "新生命季刊第三三二期，二零二五春季刊。",
+  issueId,
+  issueTitle,
+  issueSubtitle,
+  hasContact,
+  title = "新生命季刊",
+  description = "新生命季刊出版資訊。",
 } = Astro.props;
+const issuePath = `/newlife/${issueId}`;
 ---
 
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" class="lxgw-wenkai-tc-regular">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#f5f2e9" />
-    <title>{title}｜新生命季刊</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC&display=swap"
+      rel="stylesheet"
+    />
+    <title>{`${title}｜新生命季刊`}</title>
   </head>
   <body>
     <div class="page-frame">
       <header class="site-header">
-        <a class="brand" href="/newlife/332/" aria-label="新生命季刊第三三二期首頁">
-          <span class="brand-mark" aria-hidden="true">新</span>
+        <a class="brand" href={`${issuePath}/`} aria-label={`${issueTitle}首頁`}>
+          <img class="brand-mark" src="/newlifelogo.svg" alt="" />
           <span class="brand-copy">
             <strong>新生命</strong>
-            <small>ST. JOHN VIANNEY · ISSUE 332</small>
+            <small>NEW LIFE QUARTERLY · ISSUE {issueId}</small>
           </span>
         </a>
         <nav aria-label="主選單">
-          <a href="/newlife/332/#contents">本期目錄</a>
-          <a href="/newlife/332/#scripture">聖言分享</a>
+          <a href={`${issuePath}/#contents`}>本期目錄</a>
+          <a href={`${issuePath}/#scripture`}>聖言分享</a>
+          <a href={`${issuePath}/contact/`}>聯絡我們</a>
+          <a href="https://newlife.stjvcflushing.org">新生命季刊目錄</a>
         </nav>
       </header>
       <slot />
       <footer class="site-footer">
-        <a href="/newlife/332/" class="footer-brand">新生命季刊</a>
-        <span>第三三二期 · 二零二五春季刊</span>
+        <a href={`${issuePath}/`} class="footer-brand">新生命季刊</a>
+        <span>{issueTitle} · {issueSubtitle}</span>
         <a href="#top" class="back-to-top">返回頁首 ↑</a>
       </footer>
     </div>
@@ -55,8 +72,6 @@ const {
     --forest-dark: #19382f;
     --rust: #b56b4a;
     --line: #ded8c9;
-    font-family:
-      "Noto Serif TC", "Songti SC", "STSong", "PMingLiU", serif;
     font-synthesis: none;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
@@ -64,6 +79,12 @@ const {
     background: var(--paper);
     color: var(--ink);
     scroll-behavior: smooth;
+  }
+
+  .lxgw-wenkai-tc-regular {
+    font-family: "LXGW WenKai TC", cursive;
+    font-weight: 400;
+    font-style: normal;
   }
 
   * {
@@ -112,11 +133,7 @@ const {
     display: grid;
     width: 43px;
     height: 43px;
-    place-items: center;
-    border: 1px solid var(--forest);
-    border-radius: 50%;
-    color: var(--forest);
-    font-size: 22px;
+    object-fit: contain;
   }
 
   .brand-copy {
@@ -132,7 +149,6 @@ const {
 
   .brand-copy small {
     color: var(--muted);
-    font-family: Arial, sans-serif;
     font-size: 9px;
     letter-spacing: 0.11em;
   }
@@ -198,7 +214,6 @@ const {
     .brand-mark {
       width: 38px;
       height: 38px;
-      font-size: 19px;
     }
 
     .site-footer {

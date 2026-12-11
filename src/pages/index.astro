@@ -1,12 +1,24 @@
+---
+import { getIssueDetails, getIssueIds } from "../lib/issue";
+
+const issueIds = await getIssueIds();
+const latestSourceId = issueIds.at(-1);
+if (!latestSourceId) {
+  throw new Error("No issue directories found in public/newlife.");
+}
+const latestIssue = await getIssueDetails(latestSourceId);
+const issuePath = `/newlife/${latestIssue.routeId}/`;
+---
+
 <!doctype html>
 <html lang="zh-Hant">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="refresh" content="0;url=/newlife/332/" />
+    <meta http-equiv="refresh" content={`0;url=${issuePath}`} />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>新生命季刊・第三三二期</title>
+    <title>{latestIssue.title}・新生命季刊</title>
   </head>
   <body>
-    <p><a href="/newlife/332/">進入新生命第三三二期 →</a></p>
+    <p><a href={issuePath}>進入{latestIssue.title} →</a></p>
   </body>
 </html>
