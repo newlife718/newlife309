@@ -44,7 +44,18 @@ const issuePath = `/newlife/${issueId}`;
             <small>NEW LIFE QUARTERLY · ISSUE {issueId}</small>
           </span>
         </a>
-        <nav aria-label="主選單">
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="開啟選單"
+          aria-expanded="false"
+          aria-controls="site-navigation"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <nav id="site-navigation" aria-label="主選單" data-open="false">
           <a href={`${issuePath}/#contents`}>本期目錄</a>
           <a href={`${issuePath}/#scripture`}>聖言分享</a>
           <a href={`${issuePath}/contact/`}>聯絡我們</a>
@@ -60,6 +71,36 @@ const issuePath = `/newlife/${issueId}`;
     </div>
   </body>
 </html>
+
+<script>
+  const menuToggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
+  const siteNavigation = document.querySelector<HTMLElement>("#site-navigation");
+
+  if (menuToggle && siteNavigation) {
+    const setMenuOpen = (isOpen: boolean) => {
+      siteNavigation.dataset.open = String(isOpen);
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "關閉選單" : "開啟選單");
+    };
+
+    menuToggle.addEventListener("click", () => {
+      setMenuOpen(menuToggle.getAttribute("aria-expanded") !== "true");
+    });
+
+    siteNavigation.addEventListener("click", (event) => {
+      if (event.target instanceof Element && event.target.closest("a")) {
+        setMenuOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
+        setMenuOpen(false);
+        menuToggle.focus();
+      }
+    });
+  }
+</script>
 
 <style is:global>
   :root {
@@ -170,6 +211,10 @@ const issuePath = `/newlife/${issueId}`;
     color: var(--rust);
   }
 
+  .menu-toggle {
+    display: none;
+  }
+
   .site-footer {
     display: flex;
     width: min(100% - 64px, 1280px);
@@ -199,12 +244,48 @@ const issuePath = `/newlife/${issueId}`;
     }
 
     .site-header {
+      flex-wrap: wrap;
       min-height: 76px;
     }
 
+    .menu-toggle {
+      display: flex;
+      width: 42px;
+      height: 42px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--forest);
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      width: 20px;
+      height: 1px;
+      background: currentColor;
+    }
+
     .site-header nav {
-      gap: 14px;
-      font-size: 12px;
+      position: static;
+      display: none;
+      width: 100%;
+      flex-basis: 100%;
+      flex-direction: column;
+      gap: 0;
+      padding: 8px 0;
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+    }
+
+    .site-header nav[data-open="true"] {
+      display: flex;
+    }
+
+    .site-header nav a {
+      padding: 12px 0;
     }
 
     .brand-copy small {
@@ -224,11 +305,6 @@ const issuePath = `/newlife/${issueId}`;
   }
 
   @media (max-width: 420px) {
-    .site-header nav {
-      gap: 10px;
-      font-size: 11px;
-    }
-
     .brand {
       gap: 8px;
     }
@@ -237,12 +313,6 @@ const issuePath = `/newlife/${issueId}`;
       font-size: 16px;
     }
 
-    .brand-copy small {
-      max-width: 110px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
   }
 
   @media (prefers-reduced-motion: reduce) {

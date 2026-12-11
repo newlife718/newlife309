@@ -137,16 +137,35 @@ export async function getIssueArticles(
   sourceId: string
 ): Promise<IssueArticle[]> {
   const markdownDirectory = getMarkdownDirectory(sourceId);
-  const files = await readdir(markdownDirectory, { withFileTypes: true });
-  const filenames = files
-    .filter(
-      (file) =>
-        file.isFile() &&
-        file.name.endsWith(".md") &&
-        !reservedMarkdownFiles.has(file.name)
-    )
-    .map((file) => file.name)
-    .sort((left, right) => left.localeCompare(right, undefined, { numeric: true }));
+  const filesList = await readFile(
+    new URL("files_list.md", markdownDirectory),
+    "utf8"
+  );
+  const filenames = filesList
+    .split(/\r?\n/)
+    .map((filename) => filename.trim())
+    .filter(Boolean);
+  const listedFilenames = new Set<string>();
+
+  for (const filename of filenames) {
+    if (
+      !filename.endsWith(".md") ||
+      filename.includes("/") ||
+      filename.includes("\\") ||
+      reservedMarkdownFiles.has(filename)
+    ) {
+      throw new Error(
+        `Invalid article filename in ${sourceId}/markdown/files_list.md: ${filename}`
+      );
+    }
+
+    if (listedFilenames.has(filename)) {
+      throw new Error(
+        `Duplicate article filename in ${sourceId}/markdown/files_list.md: ${filename}`
+      );
+    }
+    listedFilenames.add(filename);
+  }
 
   return Promise.all(
     filenames.map(async (filename, index) => {
